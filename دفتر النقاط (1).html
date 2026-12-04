@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفتر النقاط</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1f4d3a;--sf:#f6efdc;--ink:#1f2a24;--pg:#f6efdc;--felt:#d9a93a;--on:#2a1f00;--red:#b3261e;--mut:#5b5a50;--line:#d9d0b8;--gold:#d9a93a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+.ttl{font:800 24px Cairo,Tahoma,sans-serif;margin:2px 2px 10px;display:flex;justify-content:space-between;align-items:center}
+.hb{display:flex;gap:6px}.hb .b{padding:8px 10px;font-size:15px}
+.big .chip{min-width:58px;padding:12px 0;font-size:20px;text-align:center}
+.chip:disabled{opacity:.3}
+.acts{flex-wrap:wrap}.acts .b{min-width:30%}
+.st{font-size:20px;text-align:left;line-height:1}.sheet .meta{color:var(--mut)}
+.hb button.b,.bottom button.b{background:transparent;color:var(--gold);border-color:var(--gold)}
+.bottom button.b.p{background:var(--gold);color:#2a1f00}.banner .b{background:#f6efdc;color:#1f2a24;border-color:transparent}
+textarea{width:100%;height:120px;margin-top:8px;font:13px monospace;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--sf);color:var(--ink)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--pg);font-family:Cairo,Tahoma,"Segoe UI",sans-serif;line-height:1.5;padding-bottom:84px}
+.wrap{max-width:560px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;background:#173a2b;border-radius:14px;padding:5px}
+.tabs button{flex:1;border:0;background:none;color:#b9c9bd;font:800 18px Cairo,Tahoma,sans-serif;padding:8px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--sf);color:#1f4d3a}
+.banner{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--gold);color:#241a00;font-weight:600}
+.banner .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.card{background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px;position:relative;overflow:hidden}
+.card.lead{border:2px solid var(--gold)}
+.card .nm{font-weight:600;color:var(--mut);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .tot{font-size:44px;font-weight:800;line-height:1.1}
+.card .tot.neg{color:var(--red)}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-top:6px}
+.bar i{display:block;height:100%;background:#1f4d3a;border-radius:6px}
+.lead .bar i{background:var(--gold)}
+.meta{color:#b9c9bd;font-size:14px;margin:4px 2px}
+.tw{overflow-x:auto;color:var(--ink);background:var(--sf);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:280px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);font-size:16px}
+th{color:var(--mut);font-weight:600;font-size:14px}
+tr.r{cursor:pointer}
+td small{display:block;color:var(--mut);font-size:12px}
+td.neg{color:var(--red)}
+.empty{padding:22px;text-align:center;color:var(--mut)}
+.bottom{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+.bottom .in{max-width:560px;margin:0 auto;display:flex;gap:8px}
+button.b{font:600 16px Cairo,Tahoma,sans-serif;border:1px solid var(--line);background:var(--sf);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer}
+button.b.p{background:var(--felt);color:var(--on);border-color:var(--felt);flex:1.6;font-weight:800}
+button.b.d{color:var(--red)}
+button:disabled{opacity:.4}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bottom .b{flex:1}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--sf);color:var(--ink);width:100%;max-width:560px;max-height:88%;overflow:auto;border-radius:20px 20px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet h2{margin:0 0 10px;font-size:20px}
+.f{display:flex;align-items:center;gap:8px;margin:8px 0}
+.f label{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input,select{font:600 17px Cairo,Tahoma,sans-serif;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--sf);color:var(--ink);min-width:0}
+input.w{width:100%}
+.f input[type=number]{width:96px;text-align:center}
+.acts{display:flex;gap:8px;margin-top:14px}
+.acts .b{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--sf);color:var(--ink);font:600 15px Cairo,sans-serif;cursor:pointer}
+.chip.on{background:var(--felt);color:var(--on);border-color:var(--felt)}
+.h{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:right;padding:10px;margin:6px 0;border:1px solid var(--line);background:var(--sf);color:var(--ink);border-radius:12px;font:inherit;cursor:pointer}
+.h span{color:var(--mut);font-size:14px}
+.h.cur{border:2px solid var(--felt)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="modal"></div>
+<script>
+var G={tar:{title:'طرنيب',presets:[31,41,51],def:['اللاعب 1','اللاعب 2','اللاعب 3','اللاعب 4']},
+sha:{title:'شكبه',presets:[11,21,31],def:['الفريق الأول','الفريق الثاني']}};
+var KEY='cardscores-v1',S;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function cp(o){return JSON.parse(JSON.stringify(o))}
+function snap(d,l){return{label:l,t:Date.now(),d:cp(d)}}
+function mk(k){var d={names:G[k].def.slice(),target:G[k].presets[1],rounds:[]};return{cur:d,hist:[snap(d,'بداية اللعبة')],view:null,started:false}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);if(S&&S.tar&&S.sha)return}}catch(e){}S={tab:'tar',tar:mk('tar'),sha:mk('sha')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function score(k,e){if(k==='tar'){if(e.eat!=null)return e.eat>=2?e.eat:0;if(e.z)return 0;var v=e.bid===0?5:e.bid;return e.ok?v:-v}return+e.pts||0}
+function data(g){if(g.view==null)return g.cur;var c=g.cur;return{names:c.names,target:c.target,rounds:c.rounds.slice(0,g.view)}}
+function totals(k,d){return d.names.map(function(_,i){return d.rounds.reduce(function(s,r){return s+(r.adj?r.adj[i]:score(k,r[i]))},0)})}
+function commit(k,l){var g=S[k];g.hist.push(snap(g.cur,l));save();render()}
+function $(s){return document.querySelector(s)}
+function close(){$('#modal').innerHTML=''}
+function sheet(h){$('#modal').innerHTML='<div class="ov" data-act="bg"><div class="sheet">'+h+'</div></div>'}
+
+function render(){
+ var k=S.tab,g=S[k],d=data(g),v=g.view!=null,t=totals(k,d),mx=Math.max.apply(null,t),tg=d.target;
+ var h='<div class="ttl"><span>دفتر النقاط</span><span class="hb"><button class="b" data-act="set"'+(v?' disabled':'')+'>إعدادات</button><button class="b d" data-act="setup"'+(v?' disabled':'')+'>لعبة جديدة</button></span></div><div class="tabs">'+['tar','sha'].map(function(x){return'<button data-act="tab" data-k="'+x+'" class="'+(x===k?'on':'')+'">'+G[x].title+'</button>'}).join('')+'</div>';
+ if(v)h+='<div class="banner">مشاهدة فقط: '+(g.view?'بعد الخطوة '+g.view+' من '+g.cur.rounds.length:'قبل أول خطوة')+'. لن تتغير النقاط.<div class="row"><button class="b" data-act="vprev"'+(g.view<=0?' disabled':'')+'>→ للخلف</button><button class="b" data-act="vnext">للأمام ←</button><button class="b" data-act="back">العودة للحالي</button></div></div>';
+ else if(mx>=tg){var w=d.names.filter(function(_,i){return t[i]===mx}).map(esc).join(' و ');h+='<div class="banner">وصل '+w+' إلى '+tg+' نقطة. يمكنكم المتابعة أو بدء لعبة جديدة.</div>'}
+ h+='<div class="score">'+d.names.map(function(n,i){var p=Math.max(0,Math.min(100,t[i]/tg*100));
+  return'<div class="card'+(t[i]===mx&&mx>0?' lead':'')+'" data-act="set"><div class="nm">'+esc(n)+(t[i]===mx&&mx>0?' <span style="color:#b8860b">♛</span>':'')+'</div><div class="tot'+(t[i]<0?' neg':'')+'">'+t[i]+'</div><div class="st" style="color:'+['#1f2a24','#b3261e','#b3261e','#1f2a24'][i]+'">'+'♠♥♦♣'[i]+'</div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}).join('')+'</div>';
+ h+='<div class="meta">الهدف: '+tg+' نقطة. الجولات: '+nR(d)+'. اضغط على أي بطاقة لتغيير الأسماء.</div>'+liveBox(k)+(!v?'<div class="acts" style="margin:8px 0">'+(k==='tar'?'<button class="b" data-act="adj">عقوبة / نقل</button>':'')+'<button class="b" data-act="fix">تعديل النقاط</button></div>':'');
+ if(!d.rounds.length)h+='<div class="tw"><div class="empty">لا توجد جولات بعد. اضغط «جولة جديدة» لتبدأ.</div></div>';
+ else{h+='<div class="tw"><table><tr><th>#</th>'+d.names.map(function(n){return'<th>'+esc(n)+'</th>'}).join('')+'</tr>';
+  var rn=0;d.rounds.forEach(function(r,j){if(r.adj){h+='<tr class="r" data-act="delAdj" data-i="'+j+'" style="background:#f1dede"><td>⚠</td>'+r.adj.map(function(s){return'<td class="'+(s<0?'neg':'')+'">'+(s?(s>0?'+':'')+s+'<small>'+esc(r.label)+'</small>':'')+'</td>'}).join('')+'</tr>';return}h+='<tr class="r" data-act="edit" data-i="'+j+'"><td>'+(++rn)+'</td>'+r.map(function(e){var s=score(k,e);
+   return'<td class="'+(s<0?'neg':'')+'">'+(s>0?'+':'')+s+(k==='tar'?(e.eat!=null?'<small>أكل '+e.eat+'</small>':'<small>طلب '+e.bid+(e.z?' =':e.ok?' ✓':' ✗')+'</small>'):'')+'</td>'}).join('')+'</tr>'});
+  h+='</table></div>'}
+ h+='<div class="bottom"><div class="in"><button class="b p" data-act="add"'+(v?' disabled':'')+'>'+(k==='tar'&&g.live?'متابعة الجولة':(nR(g.cur)?'جولة جديدة':'بدء الجولة الأولى'))+'</button><button class="b" data-act="vprev">→ السجل</button></div></div>';
+ $('#app').innerHTML=h;if(!g.started&&!$('#modal').innerHTML)setup();
+}
+
+function roundForm(i){
+ var k=S.tab,d=S[k].cur,r=i!=null?d.rounds[i]:null,h='<h2>'+(r?'تعديل الجولة '+(i+1):'جولة '+(d.rounds.length+1))+'</h2>';
+ d.names.forEach(function(n,j){
+  if(k==='tar'){var e=r?r[j]:{bid:2,ok:true},o='';[0,2,3,4,5,6,7,8,9,10,11,12,13].forEach(function(b){o+='<option value="'+b+'"'+(b===e.bid?' selected':'')+'>'+b+'</option>'});
+   h+='<div class="f"><label>'+esc(n)+'</label><select data-b="'+j+'" aria-label="الطلب">'+o+'</select><select data-o="'+j+'" aria-label="النتيجة"><option value="1"'+(e.ok&&!e.z?' selected':'')+'>نجح</option><option value="0"'+(!e.ok&&!e.z?' selected':'')+'>فشل</option><option value="2"'+(e.z?' selected':'')+'>بدون تغيير</option></select></div>'}
+  else h+='<div class="f"><label>'+esc(n)+'</label><input type="number" inputmode="numeric" data-p="'+j+'" value="'+(r?r[j].pts:'')+'" placeholder="0"></div>'});
+ if(k==='tar')h+='<div class="meta">الطلب العادي: ينجح فيربح عدده ويفشل فيخسره. الصفر: ربح أو خسارة 5.</div>';
+ h+='<div class="acts"><button class="b p" data-act="saveRound" data-i="'+(i!=null?i:'')+'">'+(r?'حفظ التعديل':'إضافة الجولة')+'</button>'+(r?'<button class="b d" data-act="delRound" data-i="'+i+'">حذف</button>':'')+'<button class="b" data-act="close">إلغاء</button></div>';
+ sheet(h);
+}
+function saveRound(i){
+ var k=S.tab,g=S[k],n=g.cur.names.length,row=[];
+ for(var j=0;j<n;j++){
+  if(k==='tar'){var ov=$('[data-o="'+j+'"]').value;row.push({bid:+$('[data-b="'+j+'"]').value,ok:ov==='1',z:ov==='2'})}
+  else row.push({pts:+$('[data-p="'+j+'"]').value||0})}
+ if(i===''){g.cur.rounds.push(row);commit(k,'جولة '+g.cur.rounds.length)}
+ else{g.cur.rounds[+i]=row;commit(k,'تعديل الجولة '+(+i+1))}
+ close()}
+function settings(){
+ var k=S.tab,d=S[k].cur,h='<h2>إعدادات '+G[k].title+'</h2>';
+ var pl=k==='sha'?(d.players||['اللاعب 1','اللاعب 2','اللاعب 3','اللاعب 4']):d.names;
+ h+='<div class="meta">الأسماء ثابتة. لتغيير لاعب استخدم «استبدال لاعب» بالأسفل.</div>';[].forEach(function(n,j){if(k==='sha'&&j%2===0)h+='<div class="meta">'+(j?'الفريق الثاني':'الفريق الأول')+'</div>';h+='<div class="f"><input class="w" data-n="'+j+'" value="'+esc(n)+'" aria-label="اسم اللاعب '+(j+1)+'" maxlength="20"></div>'});
+ h+='<div class="meta">النقاط المطلوبة للفوز</div><div class="chips">'+G[k].presets.map(function(p){return'<button class="chip'+(p===d.target?' on':'')+'" data-act="preset" data-v="'+p+'">'+p+'</button>'}).join('')+'</div>';
+ h+='<div class="f"><label>رقم آخر</label><input type="number" inputmode="numeric" id="tg" value="'+d.target+'"></div>';if(k==='tar')h+='<div class="meta">العقوبة الافتراضية (الخطأ المتعمد)</div><div class="chips">'+[1,2,3,5,8,9].map(function(m){return'<button class="chip'+(m===(S.tar.pen||3)?' on':'')+'" data-act="setPen" data-v="'+m+'">'+m+'</button>'}).join('')+'</div>';
+ h+='<div class="acts"><button class="b p" data-act="saveSet">حفظ</button><button class="b" data-act="repl">استبدال لاعب</button><button class="b" data-act="arch">الألعاب السابقة</button><button class="b" data-act="bk">نسخ احتياطي</button><button class="b" data-act="close">إلغاء</button></div>';
+ sheet(h)}
+function histList(){
+ var k=S.tab,g=S[k],h='<h2>سجل '+G[k].title+'</h2><div class="meta">اختر أي نقطة لرؤية النقاط كما كانت حينها.</div>';
+ for(var i=g.hist.length-1;i>=0;i--){var e=g.hist[i],t=totals(k,e.d);
+  h+='<button class="h'+(i===g.hist.length-1?' cur':'')+'" data-act="goHist" data-i="'+i+'"><b>'+esc(e.label)+'</b><span>'+t.join(' | ')+'</span></button>'}
+ h+='<div class="acts"><button class="b" data-act="close">إغلاق</button></div>';
+ sheet(h)}
+
+function setup(){
+ var k=S.tab,g=S[k],h='<h2>لعبة جديدة: '+G[k].title+'</h2><div class="meta">اكتب أسماء اللاعبين لتبدأ.</div>';
+ for(var j=0;j<4;j++){if(k==='sha'&&j%2===0)h+='<div class="meta">'+(j?'الفريق الثاني':'الفريق الأول')+'</div>';h+='<div class="f"><input class="w" data-s="'+j+'" placeholder="اللاعب '+(j+1)+'" maxlength="20" aria-label="اسم اللاعب '+(j+1)+'"></div>'}
+ h+='<div class="meta">النقاط المطلوبة للفوز</div><div class="chips">'+G[k].presets.map(function(p,x){return'<button class="chip'+(x===1?' on':'')+'" data-act="preset" data-v="'+p+'">'+p+'</button>'}).join('')+'</div><div class="f"><label>رقم آخر</label><input type="number" inputmode="numeric" id="tg" value="'+G[k].presets[1]+'"></div>';
+ h+='<div class="acts"><button class="b p" id="go" data-act="go" disabled>ابدأ اللعبة</button>'+(g.started?'<button class="b" data-act="close">رجوع للعبة الحالية</button>':'')+'</div>';
+ $('#modal').innerHTML='<div class="ov"><div class="sheet">'+h+'</div></div>'}
+function go(){
+ var k=S.tab,g=S[k],first=!g.started,p=[0,1,2,3].map(function(j){return $('[data-s="'+j+'"]').value.trim()});
+ if(p.some(function(x){return!x}))return;
+ var d={names:p,target:parseInt($('#tg').value,10)||G[k].presets[1],rounds:[]};
+ if(k==='sha'){d.players=p;d.names=[p[0]+' و '+p[1],p[2]+' و '+p[3]]}
+ if(!first&&g.cur.rounds.length){S.arch=S.arch||[];S.arch.push({k:k,t:Date.now(),d:cp(g.cur)})}g.cur=d;g.started=true;g.view=null;g.live=null;g.sug=null;if(first)g.hist=[];
+ commit(k,'بداية لعبة جديدة');close()}
+document.addEventListener('input',function(){var b=$('#go');if(b)b.disabled=[].some.call(document.querySelectorAll('[data-s]'),function(i){return!i.value.trim()})});
+function nm(p){return esc(S.tar.cur.names[p])}
+function tarFlow(){var L=S.tar.live;if(!L){if(!nR(S.tar.cur)){S.tar.live={st:'play',free:true,start:0,bids:[0,0,0,0]};save();render()}else pickStart()}else if(L.st==='bid')bidSheet();else if(L.st==='confirm')confirmSheet();else if(L.st==='ask')askSheet();else if(L.st==='raise')raiseSheet();else liveSheet()}
+function pickStart(){var g=S.tar,h='<h2>من يبدأ الطلب؟</h2><div class="meta">اختر اللاعب الذي يبدأ.'+(g.sug!=null?' المقترح بعد الحرق: '+nm(g.sug):'')+'</div>';
+ g.cur.names.forEach(function(n,i){h+='<button class="h'+(i===g.sug?' cur':'')+'" data-act="startAt" data-i="'+i+'"><b>'+esc(n)+'</b></button>'});
+ sheet(h+'<div class="acts"><button class="b d" data-act="burn">حرق الجولة</button><button class="b" data-act="close">إغلاق</button></div>')}
+function bidSheet(){var L=S.tar.live,n=L.bids.length,p=(L.start+n)%4,sum=L.bids.reduce(function(a,b){return a+b},0),rem=13-sum;
+ var h='<h2>كم طلب '+nm(p)+'؟</h2><div class="meta">اللاعب '+(n+1)+' من 4. مجموع الطلبات: '+sum+(L.free?'. الجولة الأولى: كل لاعب يطلب ما يريد':' من 13. المتبقي: '+rem)+'</div><div class="chips big">';
+ [0,2,3,4,5,6,7,8,9,10,11,12,13].forEach(function(b){h+='<button class="chip'+(L.sel===b?' on':'')+'" data-act="pickBid" data-v="'+b+'"'+(!L.free&&b>rem?' disabled':'')+'>'+b+'</button>'});
+ sheet(h+'</div><div class="acts"><button class="b p" data-act="okBid"'+(L.sel==null?' disabled':'')+'>تأكيد</button><button class="b" data-act="prevBid">رجوع</button><button class="b d" data-act="burn">حرق الجولة</button></div>')}
+function okBid(){var L=S.tar.live;L.bids.push(L.sel);L.sel=null;
+ if(L.free&&L.bids.length===4){L.st='confirm';save();confirmSheet()}else if(!L.free&&L.bids.length===3){var r=13-L.bids.reduce(function(a,b){return a+b},0);L.bids.push(r===0?0:r<2?2:r);L.base=L.bids[3];L.raised=false;L.st='ask';save();askSheet()}else{save();bidSheet()}}
+function prevBid(){var g=S.tar,L=g.live;if(L.st==='confirm'||L.st==='ask'){L.bids.length=L.free?3:2;L.st='bid';L.base=null;L.raised=false}else if(L.bids.length)L.bids.pop();else{g.live=null;save();pickStart();return}L.sel=null;save();bidSheet()}
+function bidList(L){var h='';L.bids.forEach(function(b,n){h+='<div class="f"><label>'+nm((L.start+n)%4)+(n===3&&!L.free?(L.raised?' (رفع من '+L.base+')':' (سقط عليه الباقي)'):'')+'</label><b style="font-size:22px">'+b+'</b></div>'});return h}
+function confirmSheet(){var L=S.tar.live;sheet('<h2>تأكيد الطلبات</h2>'+bidList(L)+'<div class="acts"><button class="b p" data-act="okAll">تم</button><button class="b" data-act="prevBid">رجوع</button><button class="b" data-act="resetBids">إعادة الطلبات</button><button class="b d" data-act="burn">حرق الجولة</button></div>')}
+function liveSheet(){sheet('<h2>جولة جارية</h2>'+(S.tar.live.free?'<div class="meta">الجولة الأولى مجانية: بدون طلبات.</div>':bidList(S.tar.live))+'<div class="acts"><button class="b p" data-act="endR">انتهت الجولة</button><button class="b d" data-act="burn">حرق الجولة</button><button class="b" data-act="close">إغلاق</button></div>')}
+function resultSheet(){var L=S.tar.live,h='<h2>نتيجة الجولة</h2><div class="meta">هل حقق كل لاعب طلبه؟</div>';
+ L.bids.forEach(function(b,n){var o=[['1','نجح'],['0','فشل']];if(n===3&&b===0&&!L.free)o.push(['n','بدون تغيير']);
+ h+='<div class="meta">'+nm((L.start+n)%4)+' (طلب '+b+')</div><div class="chips">'+o.map(function(x){return'<button class="chip'+(L.res[n]===x[0]?' on':'')+'" data-act="res" data-n="'+n+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'});
+ sheet(h+'<div class="acts"><button class="b p" data-act="finish">تم</button><button class="b" data-act="live">رجوع</button></div>')}
+function burn(){var g=S.tar,L=g.live;if(L)g.sug=(L.start+1)%4;else if(g.sug!=null)g.sug=(g.sug+1)%4;g.live=null;commit('tar','جولة محروقة');close()}
+function finish(){var g=S.tar,L=g.live,row=[];L.bids.forEach(function(b,n){var r=L.res[n];row[(L.start+n)%4]={bid:b,ok:r==='1',z:r==='n'}});
+ g.cur.rounds.push(row);g.live=null;g.sug=null;commit('tar','جولة '+nR(g.cur));close()}
+function liveBox(k){var g=S.tar,L=g.live;if(k!=='tar'||!L||g.view!=null)return'';
+ if(L.st!=='play')return'<div class="card" style="margin:10px 0">طلبات الجولة قيد الإدخال<div class="acts"><button class="b p" data-act="add">متابعة</button></div></div>';
+ return'<div class="card" style="margin:10px 0"><div class="nm">'+(L.free?'الجولة الأولى (مجانية): كل لاعب يأخذ ما يأكله':'جولة جارية: الطلبات')+'</div>'+(L.free?'':bidList(L))+'<div class="acts"><button class="b p" data-act="endR">انتهت الجولة</button><button class="b d" data-act="burn">حرق الجولة</button></div></div>'}
+function nR(d){return d.rounds.filter(function(r){return!r.adj}).length}
+var AE=null,RP=null,RPN='',FX=null;
+function eatSheet(){var N=S.tar.cur.names,sum=AE.e.reduce(function(a,b){return a+b},0);
+ var h='<h2>الجولة الأولى: كم أكل كل لاعب؟</h2><div class="meta">يأخذ ما أكله إذا كان 2 فأكثر، وإلا 0. المجموع: '+sum+' من 13'+(sum!==13?' (تنبيه: ليس 13)':'')+'</div>';
+ N.forEach(function(n,j){h+='<div class="f"><label>'+esc(n)+'</label><button class="b" data-act="eat" data-n="'+j+'" data-d="-1">−</button><b style="font-size:22px;min-width:30px;text-align:center">'+AE.e[j]+'</b><button class="b" data-act="eat" data-n="'+j+'" data-d="1">+</button></div>'});
+ sheet(h+'<div class="acts"><button class="b p" data-act="eatOk">تم</button><button class="b" data-act="close">إلغاء</button></div>')}
+function eatEdit(i){AE={i:i,e:S.tar.cur.rounds[i].map(function(x){return x.eat})};eatSheet()}
+function eatOk(){var g=S.tar,row=AE.e.map(function(n){return{eat:n}});
+ if(AE.i==null){g.cur.rounds.push(row);g.live=null;g.sug=null;commit('tar','جولة '+nR(g.cur))}else{g.cur.rounds[AE.i]=row;commit('tar','تعديل الجولة')}
+ AE=null;close()}
+function replSheet(){var k=S.tab,g=S[k],N=k==='sha'?(g.cur.players||[]):g.cur.names;
+ sheet('<h2>استبدال لاعب</h2><div class="meta">من يخرج؟</div><div class="chips big">'+N.map(function(n,i){return'<button class="chip'+(RP===i?' on':'')+'" data-act="rpPick" data-v="'+i+'">'+esc(n)+'</button>'}).join('')+'</div><div class="meta">اسم اللاعب الجديد</div><div class="f"><input class="w" id="rn" maxlength="20" placeholder="الاسم الجديد" value="'+esc(RPN)+'"></div><div class="meta">تبدأ لعبة جديدة بنقاط صفر، وتبقى الحالية محفوظة في «الألعاب السابقة».</div><div class="acts"><button class="b p" data-act="rpOk">استبدال</button><button class="b" data-act="close">إلغاء</button></div>')}
+function rpOk(){var k=S.tab,g=S[k],nn=$('#rn').value.trim();if(RP==null||!nn)return;
+ var pl=(k==='sha'?g.cur.players:g.cur.names).slice(),old=pl[RP];pl[RP]=nn;
+ if(g.cur.rounds.length){S.arch=S.arch||[];S.arch.push({k:k,t:Date.now(),d:cp(g.cur)})}
+ var d={names:pl,target:g.cur.target,rounds:[]};
+ if(k==='sha'){d.players=pl;d.names=[pl[0]+' و '+pl[1],pl[2]+' و '+pl[3]]}
+ g.cur=d;g.live=null;g.sug=null;g.view=null;RP=null;commit(k,'استبدال '+old+' بـ '+nn);close()}
+function tbl(k,d){var t=totals(k,d),rn=0,h='<div class="tw"><table><tr><th>#</th>'+d.names.map(function(n){return'<th>'+esc(n)+'</th>'}).join('')+'</tr>';
+ d.rounds.forEach(function(r){if(r.adj)h+='<tr><td>⚠</td>'+r.adj.map(function(s){return'<td>'+(s||'')+'</td>'}).join('')+'</tr>';else h+='<tr><td>'+(++rn)+'</td>'+r.map(function(e){return'<td>'+score(k,e)+'</td>'}).join('')+'</tr>'});
+ return h+'<tr><th>المجموع</th>'+t.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr></table></div>'}
+function archList(){var A=S.arch||[],h='<h2>الألعاب السابقة</h2>';
+ if(!A.length)h+='<div class="meta">لا توجد ألعاب محفوظة بعد.</div>';
+ for(var i=A.length-1;i>=0;i--){var e=A[i];h+='<button class="h" data-act="archView" data-i="'+i+'"><b>'+G[e.k].title+' · '+new Date(e.t).toLocaleDateString('ar')+'</b><span>'+totals(e.k,e.d).join(' | ')+'</span></button>'}
+ sheet(h+'<div class="acts"><button class="b" data-act="close">إغلاق</button></div>')}
+function archView(i){var e=S.arch[i];sheet('<h2>'+G[e.k].title+' (للمشاهدة فقط)</h2>'+tbl(e.k,e.d)+'<div class="acts"><button class="b" data-act="arch">رجوع</button><button class="b" data-act="close">إغلاق</button></div>')}
+function fixSheet(){var g=S[S.tab],N=g.cur.names;FX=FX||{p:null,s:1,v:null};
+ var h='<h2>تعديل النقاط</h2><div class="meta">اللاعب</div><div class="chips big">'+N.map(function(n,i){return'<button class="chip'+(FX.p===i?' on':'')+'" data-act="fxP" data-v="'+i+'">'+esc(n)+'</button>'}).join('')+'</div><div class="chips">'+[[1,'زيادة +'],[-1,'نقصان −']].map(function(x){return'<button class="chip'+(FX.s===x[0]?' on':'')+'" data-act="fxS" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div class="chips big">'+[1,2,3,4,5,6,7,8,9,10,15,20].map(function(m){return'<button class="chip'+(FX.v===m?' on':'')+'" data-act="fxV" data-v="'+m+'">'+m+'</button>'}).join('')+'</div>';
+ sheet(h+'<div class="acts"><button class="b p" data-act="fxOk"'+(FX.p!=null&&FX.v!=null?'':' disabled')+'>تطبيق</button><button class="b" data-act="close">إلغاء</button></div>')}
+function fxOk(){var k=S.tab,g=S[k],a=g.cur.names.map(function(){return 0});a[FX.p]=FX.s*FX.v;g.cur.rounds.push({adj:a,label:'تعديل'});var n=g.cur.names[FX.p];FX=null;commit(k,'تعديل: '+n);close()}
+var AD=null;
+function adjSheet(){var g=S.tar,N=g.cur.names;AD=AD||{t:null,a:null,b:null,m:g.pen||3};
+ function cs(sel,act,dis){return'<div class="chips big">'+N.map(function(n,i){return'<button class="chip'+(sel===i?' on':'')+'" data-act="'+act+'" data-v="'+i+'"'+(dis===i?' disabled':'')+'>'+esc(n)+'</button>'}).join('')+'</div>'}
+ var h='<h2>عقوبة / نقل</h2><div class="chips">'+[['pen','عقوبة (خطأ متعمد)'],['take','أخذ 5 نقاط']].map(function(x){return'<button class="chip'+(AD.t===x[0]?' on':'')+'" data-act="adT" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+ if(AD.t==='pen')h+='<div class="meta">من أخطأ؟</div>'+cs(AD.a,'adA')+'<div class="meta">المبلغ المخصوم</div><div class="chips big">'+[1,2,3,5,8,9].map(function(m){return'<button class="chip'+(AD.m===m?' on':'')+'" data-act="adM" data-v="'+m+'">'+m+'</button>'}).join('')+'</div>';
+ if(AD.t==='take')h+='<div class="meta">من يأخذ 5 نقاط؟</div>'+cs(AD.a,'adA')+'<div class="meta">ممن يأخذها؟</div>'+cs(AD.b,'adB',AD.a);
+ var ok=AD.t==='pen'?AD.a!=null:AD.t==='take'&&AD.a!=null&&AD.b!=null;
+ sheet(h+'<div class="acts"><button class="b p" data-act="adOk"'+(ok?'':' disabled')+'>تطبيق</button><button class="b" data-act="close">إلغاء</button></div>')}
+function adOk(){var g=S.tar,N=g.cur.names,a=[0,0,0,0],l;
+ if(AD.t==='pen'){a[AD.a]=-AD.m;l='عقوبة'}else{a[AD.a]=5;a[AD.b]=-5;l='نقل 5'}
+ g.cur.rounds.push({adj:a,label:l});var n=AD.a;AD=null;commit('tar',l+': '+N[n]);close()}
+function askSheet(){var L=S.tar.live,p=(L.start+3)%4;sheet('<h2>'+nm(p)+'</h2><div class="meta">سقط عليك '+L.base+'. تبقى على الباقي أم ترفع؟</div><div class="acts"><button class="b p" data-act="keepF">أبقى على الباقي ('+L.base+')</button><button class="b" data-act="raiseF">أرفع</button><button class="b" data-act="prevBid">رجوع</button><button class="b d" data-act="burn">حرق الجولة</button></div>')}
+function raiseSheet(){var L=S.tar.live,p=(L.start+3)%4,h='<h2>رفع طلب '+nm(p)+'</h2><div class="meta">اختر رقماً أعلى من '+L.base+'</div><div class="chips big">';
+ [2,3,4,5,6,7,8,9,10,11,12,13].forEach(function(b){h+='<button class="chip'+(L.sel===b?' on':'')+'" data-act="pickRaise" data-v="'+b+'"'+(b<=L.base?' disabled':'')+'>'+b+'</button>'});
+ sheet(h+'</div><div class="acts"><button class="b p" data-act="okRaise"'+(L.sel==null?' disabled':'')+'>تأكيد الرفع</button><button class="b" data-act="backAsk">رجوع</button></div>')}
+var TA={startAt:function(el){S.tar.live={st:'bid',start:+el.dataset.i,bids:[],sel:null,free:!nR(S.tar.cur)};save();bidSheet()},
+ pickBid:function(el){S.tar.live.sel=+el.dataset.v;bidSheet()},okBid:okBid,prevBid:prevBid,
+ resetBids:function(){var L=S.tar.live;L.bids=[];L.st='bid';L.sel=null;save();bidSheet()},
+ okAll:function(){S.tar.live.st='play';save();close();render()},
+ endR:function(){var L=S.tar.live;if(L.free){AE={i:null,e:[0,0,0,0]};eatSheet()}else{L.res=['1','1','1','1'];resultSheet()}},
+ res:function(el){S.tar.live.res[+el.dataset.n]=el.dataset.v;save();resultSheet()},
+ finish:finish,burn:burn,live:liveSheet,
+ adj:function(){AD=null;adjSheet()},adOk:adOk,
+ eat:function(el){var n=+el.dataset.n;AE.e[n]=Math.max(0,Math.min(13,AE.e[n]+(+el.dataset.d)));eatSheet()},eatOk:eatOk,
+ repl:function(){RP=null;RPN='';replSheet()},
+ rpPick:function(el){RPN=$('#rn').value;RP=+el.dataset.v;replSheet()},rpOk:rpOk,
+ arch:archList,archView:function(el){archView(+el.dataset.i)},
+ fix:function(){FX=null;fixSheet()},fxP:function(el){FX.p=+el.dataset.v;fixSheet()},
+ fxS:function(el){FX.s=+el.dataset.v;fixSheet()},fxV:function(el){FX.v=+el.dataset.v;fixSheet()},fxOk:fxOk,
+ keepF:function(){S.tar.live.st='confirm';save();confirmSheet()},
+ raiseF:function(){var L=S.tar.live;L.st='raise';L.sel=null;save();raiseSheet()},
+ pickRaise:function(el){S.tar.live.sel=+el.dataset.v;raiseSheet()},
+ okRaise:function(){var L=S.tar.live;L.bids[3]=L.sel;L.raised=true;L.sel=null;L.st='confirm';save();confirmSheet()},
+ backAsk:function(){var L=S.tar.live;L.st='ask';save();askSheet()},
+ adT:function(el){AD.t=el.dataset.v;AD.a=null;AD.b=null;adjSheet()},
+ adA:function(el){AD.a=+el.dataset.v;if(AD.b===AD.a)AD.b=null;adjSheet()},
+ adB:function(el){AD.b=+el.dataset.v;adjSheet()},adM:function(el){AD.m=+el.dataset.v;adjSheet()},
+ setPen:function(el){S.tar.pen=+el.dataset.v;save();document.querySelectorAll('[data-act="setPen"]').forEach(function(c){c.classList.toggle('on',c===el)})},
+ delAdj:function(el){var g=S[S.tab];if(g.view!=null)return;var i=+el.dataset.i;sheet('<h2>حذف «'+esc(g.cur.rounds[i].label)+'»؟</h2><div class="acts"><button class="b d" data-act="delAdjOk" data-i="'+i+'">حذف</button><button class="b" data-act="close">إلغاء</button></div>')},
+ delAdjOk:function(el){S[S.tab].cur.rounds.splice(+el.dataset.i,1);commit(S.tab,'حذف تعديل');close()},
+ vprev:function(){var g=S[S.tab];if(g.view==null){if(g.cur.rounds.length)g.view=g.cur.rounds.length-1}else if(g.view>0)g.view--;save();render()},
+ vnext:function(){var g=S[S.tab];if(g.view!=null){g.view++;if(g.view>=g.cur.rounds.length)g.view=null}save();render()}};
+function backup(){sheet('<h2>نسخ احتياطي</h2><div class="meta">انسخ هذا النص واحفظه. للاسترجاع الصق نصاً محفوظاً هنا ثم اضغط «استرجاع».</div><textarea id="bk" dir="ltr">'+esc(JSON.stringify(S))+'</textarea><div class="acts"><button class="b p" data-act="copyBk">نسخ</button><button class="b" data-act="restoreBk">استرجاع</button><button class="b" data-act="close">إغلاق</button></div>')}
+function copyBk(){var t=$('#bk');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){try{document.execCommand('copy')}catch(x){}}}
+function restoreBk(){try{var o=JSON.parse($('#bk').value);if(o&&o.tar&&o.sha&&o.tar.cur&&o.sha.cur){S=o;save();close();render();return}}catch(e){}
+ $('#bk').insertAdjacentHTML('beforebegin','<div class="meta" style="color:var(--red)">النص غير صالح.</div>')}
+document.addEventListener('click',function(ev){
+ var el=ev.target.closest('[data-act]');if(!el)return;
+ var a=el.dataset.act,k=S.tab,g=S[k];
+ if(a==='bg'){if(ev.target===el)close();return}
+ if(a==='tab'){S.tab=el.dataset.k;save();render()}
+ else if(a==='close')close();
+ else if(a==='add'){if(k==='tar')tarFlow();else roundForm(null)}
+ else if(a==='edit'){if(g.view==null){var rr=g.cur.rounds[+el.dataset.i];if(k==='tar'&&rr[0]&&rr[0].eat!=null)eatEdit(+el.dataset.i);else roundForm(+el.dataset.i)}}
+ else if(a==='saveRound')saveRound(el.dataset.i);
+ else if(a==='delRound'){var i=+el.dataset.i;g.cur.rounds.splice(i,1);commit(k,'حذف الجولة '+(i+1));close()}
+ else if(a==='hist')histList();
+ else if(a==='setup')setup();
+ else if(TA[a])TA[a](el);
+ else if(a==='go')go();
+ else if(a==='bk')backup();
+ else if(a==='copyBk')copyBk();
+ else if(a==='restoreBk')restoreBk();
+ else if(a==='goHist'){var i=+el.dataset.i;g.view=i===g.hist.length-1?null:i;save();close();render()}
+ else if(a==='back'){g.view=null;save();render()}
+ else if(a==='restore'){var s=g.hist[g.view];g.cur=cp(s.d);g.view=null;commit(k,'رجوع إلى: '+s.label)}
+ else if(a==='set'){if(g.view==null)settings()}
+ else if(a==='preset'){$('#tg').value=el.dataset.v;document.querySelectorAll('[data-act="preset"]').forEach(function(c){c.classList.toggle('on',c===el)})}
+ else if(a==='saveSet'){if(0){}
+  
+  var t=parseInt($('#tg').value,10);if(t>0)g.cur.target=t;commit(k,'تعديل الإعدادات');close()}
+ else if(a==='new')sheet('<h2>لعبة جديدة؟</h2><div class="meta">تبدأ '+G[k].title+' من الصفر بنفس الأسماء والهدف، ويبقى السجل القديم للرجوع إليه.</div><div class="acts"><button class="b p" data-act="doNew">ابدأ لعبة جديدة</button><button class="b" data-act="close">إلغاء</button></div>');
+ else if(a==='doNew'){g.cur.rounds=[];commit(k,'لعبة جديدة');close()}
+});
+load();render();
+</script>
+</body>
+</html>
